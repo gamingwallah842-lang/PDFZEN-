@@ -1,0 +1,57 @@
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px system-ui,sans-serif;background:#f4f7f6;color:#14231f}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#0f766e;color:#fff}
+#home{background:none;border:0;color:#fff;font-size:22px;padding:0}
+main{max-width:960px;margin:auto;padding:16px}
+#grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+button,select,input{font:inherit;padding:8px 10px;border:1px solid #bdd0cb;border-radius:8px;background:#fff;color:inherit}
+button{cursor:pointer}
+.card{text-align:left;min-height:100px}.card b{display:block;margin-bottom:6px}.card small{color:#52665f}
+.drop{display:block;padding:32px;text-align:center;border:2px dashed #0f766e;border-radius:12px;background:#fff;cursor:pointer}
+li{margin:6px 0;overflow-wrap:anywhere}li button{margin-left:6px;padding:2px 8px}
+#opts label{display:block;margin:10px 0}
+.primary{background:#0f766e;color:#fff;margin-top:12px;width:100%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.bar input[type=number]{width:70px}
+.scroll{overflow:auto;max-height:70vh;background:#ccd8d5}
+#stage{position:relative;width:max-content;margin:auto}#base{display:block}
+#over{position:absolute;inset:0;touch-action:none}
+#thumbs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin-top:12px}
+figure{margin:0;padding:8px;background:#fff;border:1px solid #bdd0cb;border-radius:8px;text-align:center}
+figure canvas{max-width:100%;max-height:170px}figcaption{font-size:12px;overflow-wrap:anywhere}figure button{padding:4px 8px;margin:2px}
+#inline{position:absolute;z-index:2;padding:0;border:0;border-radius:0;outline:2px solid #0f766e;background:#fff}
+#install{margin-left:auto;font-weight:700;color:#0f766e}
+#logo{border-radius:10px}
+
+/* v5 */
+:root{--bg:#f4f7f6;--panel:#fff;--text:#12211e;--muted:#52665f;--line:#d3e2de;--teal:#0f766e;color-scheme:light}
+:root[data-theme=dark]{--bg:#0b1514;--panel:#142321;--text:#e8f3f1;--muted:#9bb5af;--line:#27403c;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:10;flex-wrap:nowrap;background:var(--teal)}
+header button{background:none;border:0;color:#fff;padding:6px}
+#tag{flex:1;font-size:13px;opacity:.85;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#install{background:#fff;color:#0f766e;padding:6px 10px;white-space:nowrap;margin:0}
+#update{padding:10px 16px;background:#fde68a;color:#111}
+#side{position:fixed;top:64px;bottom:0;left:0;width:220px;padding:12px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;z-index:9}
+#side button{display:block;width:100%;text-align:left;border:0;margin-bottom:4px;background:none}
+#side button.on,#side button:hover{background:var(--teal);color:#fff}
+main{margin-left:220px;max-width:1100px}
+body.slim #side{display:none}body.slim main{margin-left:auto}
+button,select,input{background:var(--panel);border-color:var(--line)}
+#search{width:100%;padding:14px 16px;border-radius:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.tile{position:relative;display:flex}
+.card{width:100%;border-radius:16px;padding:16px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 22px #0003}
+.card i{display:block;font-style:normal;font-size:30px;margin-bottom:10px}
+.card small,.note{color:var(--muted)}
+.star{position:absolute;top:8px;right:8px;border:0;background:none;color:#d97706;font-size:20px}
+.primary{background:var(--teal);color:#fff}
+.drop,figure{background:var(--panel);border-color:var(--teal)}
+figure{border-color:var(--line)}
+#inline{color-scheme:light}
+@media(max-width:800px){#side{display:none;top:0;padding-top:72px;box-shadow:0 0 30px #0008}body.nav #side{display:block}header{z-index:11}main{margin-left:auto}#tag{visibility:hidden}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+.pic input{max-width:200px}
+body.redact .bar :is(#mode,#font,#style,#color,#remove,label){display:none}
+body.full #editor{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:8px}
+body.full .scroll{max-height:none}

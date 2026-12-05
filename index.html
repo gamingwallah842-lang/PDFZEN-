@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PDFZEN - Free PDF Tools</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-180.png">
+<link rel="icon" href="favicon-48.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <button id="menu" aria-label="Menu">☰</button>
+ <img id="logo" src="icon-192.png" alt="" width="40" height="40">
+ <button id="home">PDF<b>ZEN</b></button>
+ <span id="tag">Simplify Your Documents. (v5)</span>
+ <button id="theme" aria-label="Light or dark mode">◐</button>
+ <button id="install">⬇ Install App</button>
+</header>
+<div id="update" hidden>A new version is ready. <button id="reload">Update now</button></div>
+<nav id="side"></nav>
+<main>
+ <div id="dash">
+  <input id="search" type="search" placeholder="Search tools..." aria-label="Search tools">
+  <div id="sections"></div>
+  <p class="note">Free, no login. Your files are processed on this device and are not uploaded.</p>
+ </div>
+ <section id="work" hidden>
+  <h2 id="title"></h2><p id="help"></p>
+  <label class="drop" id="drop">Tap to choose or drop files<input type="file" id="file" hidden></label>
+  <ul id="list"></ul>
+  <div id="opts"></div>
+  <div id="thumbs"></div>
+  <div id="editor" hidden>
+   <div class="bar">
+    <select id="mode"><option value="replace">Edit existing text</option><option value="text">Add text</option><option value="white">Whiteout</option><option value="draw">Draw / Sign</option><option value="high">Highlight</option><option value="box">Rectangle</option><option value="oval">Oval</option><option value="black">Black box</option></select>
+    <label>Size <input type="number" id="size" value="14" min="6" max="96"></label>
+    <input type="color" id="color" value="#000000" aria-label="Color">
+    <select id="font" aria-label="Font"><option value="sans-serif">Sans</option><option value="serif">Serif</option><option value="monospace">Mono</option></select>
+    <select id="style" aria-label="Style"><option value="">Normal</option><option value="bold">Bold</option><option value="italic">Italic</option><option value="italic bold">Bold italic</option></select>
+    <label class="pic">Add image / signature <input type="file" id="picture" accept="image/*"></label>
+    <button id="undo">Undo</button><button id="redo">Redo</button><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button><button id="full">Full screen</button><button id="remove">Delete text</button><button id="prev">&lt;</button><span id="pageNo"></span><button id="next">&gt;</button>
+   </div>
+   <div class="scroll"><div id="stage"><canvas id="base"></canvas><canvas id="over"></canvas></div></div>
+  </div>
+  <button id="run" class="primary">Download result</button>
+  <p id="status" role="status"></p>
+ </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
